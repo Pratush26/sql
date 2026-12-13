@@ -48,10 +48,14 @@ SELECT col1, col2 FROM table_name;
 
 SELECT * FROM table_name;
 
--- where
---------
+SELECT TOP 3 * FROM table_name; -- top 3
+
+SELECT TOP 50 PERCENT * FROM table_name; -- top 50%
+
 SELECT col1, col2 FROM table_name
-WHERE conditions;
+FETCH FIRST 3 ROWS ONLY;
+
+SELECT DISTINCT col1 FROM table_name;
 
 -- order_by
 -----------
@@ -61,22 +65,7 @@ ORDER BY col_name(s) ASC;
 SELECT col1, col2 FROM table_name
 ORDER BY col_name(s) DESC;
 
--- pagination
--------------
-SELECT col1, col2 FROM table_name
-LIMIT rowCount OFFSET rowCount * pageNumber;
-
--- grouping
------------
-SELECT column(s)
-FROM table_name
-WHERE condition
-GROUP BY column(s)
-HAVING condition --after grouping condition
--- Aggregate Functions
--- Aggregare functions perform a calculation on a set of values, and return a single value.
-COUNT( )
-MAX( )
-MIN( )
-SUM( )
-AVG( )
+-- Null Handling
+----------------
+SELECT column_names FROM table_name
+WHERE column_name IS NOT NULL; -- val != null or val = null; not works here
